@@ -1,27 +1,36 @@
-import logoIcon from '../../assets/icon-carbontracker.svg'
+// O SVG entra inline (não como <img>) para o currentColor herdar a cor do texto.
+// O arquivo é um asset local e estático, por isso o dangerouslySetInnerHTML é seguro aqui.
+import iconSvg from '../../assets/icon-carbontracker.svg?raw'
 import styles from './CarbonTrackLogo.module.css'
 
+/**
+ * Logo do CarbonTrack Space: ícone + texto.
+ * size: 'sm' (ícone 28px / texto 18px), 'md' (36px / 22px) ou 'lg' (56px / 32px).
+ * A cor vem do elemento pai (currentColor); use `color` só para forçar outra.
+ */
 export default function CarbonTrackLogo({
   size = 'md',
-  color = 'white',
+  color,
   showText = true,
+  className = '',
 }) {
-  const iconSize = size === 'sm' ? 42 : size === 'lg' ? 90 : 64
-
   return (
-    <div className={`${styles.logo} ${styles[size]}`}>
-      <img
-        src={logoIcon}
-        alt="CarbonTrack Space icon"
-        width={iconSize}
-        height={iconSize}
+    <span
+      className={`${styles.logo} ${styles[size]} ${className}`}
+      style={color ? { color } : undefined}
+      role={showText ? undefined : 'img'}
+      aria-label={showText ? undefined : 'CarbonTrack Space'}
+    >
+      <span
         className={styles.icon}
+        aria-hidden="true"
+        dangerouslySetInnerHTML={{ __html: iconSvg }}
       />
       {showText && (
-        <span className={styles.text} style={{ color }}>
+        <span className={styles.text}>
           <strong>CarbonTrack</strong> Space
         </span>
       )}
-    </div>
+    </span>
   )
 }

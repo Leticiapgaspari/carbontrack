@@ -1,9 +1,23 @@
 import { NavLink, useNavigate } from 'react-router-dom'
-import { HiOutlineChartBar, HiOutlineUser } from 'react-icons/hi2'
+import {
+  HiOutlineChartBar,
+  HiOutlinePlusCircle,
+  HiOutlineDocumentChartBar,
+  HiOutlineUser,
+} from 'react-icons/hi2'
+import { TbSatellite } from 'react-icons/tb'
 import { RiLogoutBoxLine } from 'react-icons/ri'
-import { useAuth } from '../../context/AuthContext'
-import logo from '../../assets/logo.png'
+import { useAuth } from '../../context/useAuth'
+import CarbonTrackLogo from '../Logo/CarbonTrackLogo'
 import styles from './Sidebar.module.css'
+
+const NAV_ITEMS = [
+  { to: '/dashboard', label: 'Dashboard', icon: HiOutlineChartBar },
+  { to: '/new-area', label: 'Nova Área', icon: HiOutlinePlusCircle },
+  { to: '/orbital-analysis', label: 'Análise Orbital', icon: TbSatellite },
+  { to: '/reports', label: 'Relatórios', icon: HiOutlineDocumentChartBar },
+  { to: '/profile', label: 'Perfil', icon: HiOutlineUser },
+]
 
 export default function Sidebar({ isOpen, onClose }) {
   const { currentOrg, logout } = useAuth()
@@ -17,31 +31,23 @@ export default function Sidebar({ isOpen, onClose }) {
   return (
     <aside className={`${styles.sidebar} ${isOpen ? styles.open : ''}`}>
       <div className={styles.logoArea}>
-        <img src={logo} alt="CarbonTrack Space" className={styles.logoImg} />
+        <CarbonTrackLogo size="sm" />
       </div>
 
       <nav className={styles.nav}>
-        <NavLink
-          to="/dashboard"
-          className={({ isActive }) =>
-            `${styles.navItem} ${isActive ? styles.active : ''}`
-          }
-          onClick={onClose}
-        >
-          <HiOutlineChartBar className={styles.navIcon} />
-          Dashboard
-        </NavLink>
-
-        <NavLink
-          to="/profile"
-          className={({ isActive }) =>
-            `${styles.navItem} ${isActive ? styles.active : ''}`
-          }
-          onClick={onClose}
-        >
-          <HiOutlineUser className={styles.navIcon} />
-          Perfil
-        </NavLink>
+        {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+          <NavLink
+            key={to}
+            to={to}
+            className={({ isActive }) =>
+              `${styles.navItem} ${isActive ? styles.active : ''}`
+            }
+            onClick={onClose}
+          >
+            <Icon className={styles.navIcon} />
+            {label}
+          </NavLink>
+        ))}
       </nav>
 
       <div className={styles.footer}>

@@ -22,7 +22,9 @@ export default function DashboardLayout() {
       <div className={styles.main}>
         <Header onMenuClick={() => setSidebarOpen(true)} />
         <main className={styles.content}>
-          <Outlet />
+          <div className={styles.container}>
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>

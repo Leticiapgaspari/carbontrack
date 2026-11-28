@@ -25,7 +25,19 @@
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 20px;
-  --sidebar-width: 240px;
+  --sidebar-width: 256px;
   --header-height: 72px;
   --transition: 0.15s ease;
+
+  /* Layout: largura máxima do conteúdo e padding lateral, iguais em todas as páginas */
+  --container: 1280px;
+  --gutter: 48px;
+}
+
+@media (max-width: 1024px) {
+  :root { --gutter: 32px; }
+}
+
+@media (max-width: 640px) {
+  :root { --gutter: 20px; }
 }

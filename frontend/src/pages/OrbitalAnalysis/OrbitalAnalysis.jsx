@@ -27,8 +27,6 @@ export default function OrbitalAnalysis() {
   useEffect(() => {
     if (!running) return
 
-    let currentStep = 0
-    let elapsed = 0
     const total = STEPS.reduce((s, st) => s + st.duration, 0)
     let timer
 

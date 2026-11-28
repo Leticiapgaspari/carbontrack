@@ -23,8 +23,16 @@
 
 .content {
   flex: 1;
-  padding: 28px 32px;
+  padding: 28px 0;
   width: 100%;
+}
+
+/* mesmo container do Header: o "Olá" e os cards alinham pelas mesmas bordas */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
 }
 
 @media (max-width: 768px) {
@@ -33,7 +41,7 @@
   }
 
   .content {
-    padding: 20px 16px;
+    padding: 20px 0;
   }
 
   .backdrop {

@@ -2,15 +2,20 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faPlay, faLeaf, faTableColumns, faLocationDot, faBell, faSatellite,
   faFilePen, faUserGroup, faBuilding, faTree, faTractor, faChartLine,
-  faMicrochip, faShield, faRocket, faArrowRight, faCircleCheck,
+  faMicrochip, faShield, faRocket, faArrowRight, faArrowDown, faCircleCheck,
   faEye, faClipboardList,
 } from "@fortawesome/free-solid-svg-icons";
 import { Link } from 'react-router-dom';
-import logo from '../../assets/logo.png';
+import CarbonTrackLogo from '../../components/Logo/CarbonTrackLogo';
 import styles from './Home.module.css';
 
-// Link do vídeo de demonstração (YouTube). Enquanto estiver vazio, o botão não aparece.
+// Link do vídeo de demonstração (YouTube). Enquanto estiver vazio, o botão
+// secundário do hero rola até "Como Funciona"; preenchido, vira "Ver demonstração".
 const DEMO_VIDEO_URL = '';
+
+const heroSecondary = DEMO_VIDEO_URL
+  ? { href: DEMO_VIDEO_URL, label: 'Ver demonstração', icon: faPlay, target: '_blank', rel: 'noopener noreferrer' }
+  : { href: '#como_funciona', label: 'Ver como funciona', icon: faArrowDown };
 
 export default function Home() {
   return (
@@ -18,23 +23,25 @@ export default function Home() {
 
       {/* ── NAVBAR ── */}
       <nav className={styles.nav}>
-        <div className={styles.nav_left}>
-          <a href="#" className={styles.nav_brand}>
-            <img src={logo} alt="CarbonTrack Space" />
-          </a>
-          <div className={styles.nav_menu}>
-            <a href="#funcionalidades">Funcionalidades</a>
-            <a href="#como_funciona">Como Funciona</a>
-            <a href="#somos_nos">Sobre</a>
-            <a href="#publico">Público</a>
+        <div className={`${styles.container} ${styles.nav_inner}`}>
+          <div className={styles.nav_left}>
+            <a href="#" className={styles.nav_brand} aria-label="CarbonTrack Space, início">
+              <CarbonTrackLogo size="md" className={styles.brand_logo} />
+            </a>
+            <div className={styles.nav_menu}>
+              <a href="#funcionalidades">Funcionalidades</a>
+              <a href="#como_funciona">Como Funciona</a>
+              <a href="#somos_nos">Sobre</a>
+              <a href="#publico">Público</a>
+            </div>
           </div>
-        </div>
-        <div className={styles.nav_cta}>
-          <Link to="/login" className={styles.btn_ghost}>Entrar</Link>
-          <Link to="/register" className={styles.btn_primary}>
-            Começar Gratuitamente
-            <FontAwesomeIcon icon={faArrowRight} />
-          </Link>
+          <div className={styles.nav_cta}>
+            <Link to="/login" className={styles.btn_ghost}>Entrar</Link>
+            <Link to="/register" className={styles.btn_primary}>
+              Começar Gratuitamente
+              <FontAwesomeIcon icon={faArrowRight} />
+            </Link>
+          </div>
         </div>
       </nav>
 
@@ -42,7 +49,7 @@ export default function Home() {
       <section className={styles.hero}>
         <div className={styles.hero_glow} />
         <div className={styles.hero_glow2} />
-        <div className={styles.hero_content}>
+        <div className={`${styles.container} ${styles.hero_content}`}>
 
           <div className={styles.hero_left}>
             <div className={styles.hero_badge}>
@@ -63,17 +70,15 @@ export default function Home() {
                 Começar Agora
                 <FontAwesomeIcon icon={faArrowRight} />
               </Link>
-              {DEMO_VIDEO_URL && (
-                <a
-                  href={DEMO_VIDEO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.btn_ghost}
-                >
-                  <FontAwesomeIcon icon={faPlay} />
-                  Ver Demonstração
-                </a>
-              )}
+              <a
+                href={heroSecondary.href}
+                target={heroSecondary.target}
+                rel={heroSecondary.rel}
+                className={styles.btn_ghost}
+              >
+                <FontAwesomeIcon icon={heroSecondary.icon} />
+                {heroSecondary.label}
+              </a>
             </div>
           </div>
 
@@ -120,7 +125,7 @@ export default function Home() {
 
       {/* ── FEATURES ── */}
       <section className={styles.features_section} id="funcionalidades">
-        <div className={styles.inner}>
+        <div className={styles.container}>
           <div className={styles.section_header}>
             <span className={styles.section_tag}>
               <FontAwesomeIcon icon={faTableColumns} />
@@ -157,7 +162,7 @@ export default function Home() {
 
       {/* ── HOW IT WORKS ── */}
       <section className={styles.how_section} id="como_funciona">
-        <div className={styles.inner}>
+        <div className={styles.container}>
           <div className={styles.section_header}>
             <span className={styles.section_tag}>
               <FontAwesomeIcon icon={faCircleCheck} />
@@ -190,7 +195,7 @@ export default function Home() {
 
       {/* ── ABOUT ── */}
       <section className={styles.about_section} id="somos_nos">
-        <div className={styles.inner}>
+        <div className={styles.container}>
           <div className={styles.section_header}>
             <span className={styles.section_tag}>
               <FontAwesomeIcon icon={faLeaf} />
@@ -235,7 +240,7 @@ export default function Home() {
 
       {/* ── AUDIENCE ── */}
       <section className={styles.audience_section} id="publico">
-        <div className={styles.inner}>
+        <div className={styles.container}>
           <div className={styles.section_header}>
             <span className={styles.section_tag}>
               <FontAwesomeIcon icon={faUserGroup} />
@@ -302,7 +307,7 @@ export default function Home() {
           <div className={styles.footer_grid}>
             <div className={styles.footer_brand}>
               <div className={styles.footer_logo}>
-                <span>CarbonTrack Space</span>
+                <CarbonTrackLogo size="sm" />
               </div>
               <p className={styles.footer_brand_desc}>
                 Plataforma de monitoramento ambiental por dados orbitais.

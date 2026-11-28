@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { HiArrowLeft, HiOutlineInformationCircle } from 'react-icons/hi2'
 import { TbSatellite } from 'react-icons/tb'
-import { useAuth } from '../../context/AuthContext'
+import { useAuth } from '../../context/useAuth'
 import { areasMonitoradas } from '../../data/data'
 import styles from './NewArea.module.css'
 

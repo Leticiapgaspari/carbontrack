@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { HiXMark } from 'react-icons/hi2'
 import { RiEyeLine, RiEyeOffLine } from 'react-icons/ri'
-import { useAuth } from '../../context/AuthContext'
-import logo from '../../assets/logo.png'
+import { useAuth } from '../../context/useAuth'
+import CarbonTrackLogo from '../../components/Logo/CarbonTrackLogo'
 import styles from './Register.module.css'
 
 const TIPOS_ORGANIZACAO = [
@@ -174,8 +174,8 @@ export default function Register() {
       <div className={styles.glow} />
 
       <nav className={styles.nav}>
-        <Link to="/" className={styles.navLogo}>
-          <img src={logo} alt="CarbonTrack Space" className={styles.logoImg} />
+        <Link to="/" className={styles.navLogo} aria-label="CarbonTrack Space, página inicial">
+          <CarbonTrackLogo size="lg" />
         </Link>
         <div className={styles.navActions}>
           <Link to="/login" className={`${styles.navBtn} ${styles.navBtnOutline}`}>

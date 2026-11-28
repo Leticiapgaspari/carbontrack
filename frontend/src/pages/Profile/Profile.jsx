@@ -15,11 +15,10 @@ import {
   HiOutlineArrowRightOnRectangle,
 } from 'react-icons/hi2'
 import { TbTree } from 'react-icons/tb'
-import { useAuth } from '../../context/AuthContext'
+import { useAuth } from '../../context/useAuth'
 import {
   getAreasByOrg,
   getAnaliseByArea,
-  getAlertasByOrg,
   calcularMetricasOrg,
 } from '../../data/data'
 import MetricCard from '../../components/MetricCard/MetricCard'

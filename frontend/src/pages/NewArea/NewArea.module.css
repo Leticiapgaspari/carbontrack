@@ -2,7 +2,6 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  max-width: 900px;
 }
 
 .backBtn {
@@ -23,9 +22,10 @@
 
 .backBtn:hover { color: var(--text-primary); }
 
+/* formulário com no máximo 720px, para os campos não esticarem em tela larga */
 .grid {
   display: grid;
-  grid-template-columns: 1fr 300px;
+  grid-template-columns: minmax(0, 720px) 300px;
   gap: 24px;
   align-items: start;
 }
@@ -271,5 +271,4 @@
 @media (max-width: 768px) {
   .grid { grid-template-columns: 1fr; }
   .fieldRow { grid-template-columns: 1fr; }
-  .page { max-width: 100%; }
 }

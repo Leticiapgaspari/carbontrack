@@ -29,7 +29,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 40px 100px;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 40px var(--gutter);
   position: relative;
   z-index: 10;
 }
@@ -37,13 +40,7 @@
 .navLogo {
   display: flex;
   align-items: center;
-}
-
-.logoImg {
-  height: 50px;
-  width: auto;
-  object-fit: contain;
-  display: block;
+  color: #fff;
 }
 
 .navActions {
@@ -86,11 +83,12 @@
   flex: 1;
   display: flex;
   align-items: center;
-  padding: 40px 40px 60px;
+  padding: 40px var(--gutter) 60px;
   gap: 80px;
+  justify-content: space-between;
   position: relative;
   z-index: 10;
-  max-width: 1200px;
+  max-width: var(--container);
   margin: 0 auto;
   width: 100%;
 }
@@ -371,7 +369,8 @@
     flex-direction: column;
     gap: 24px;
     align-items: center;
-    padding: 24px 24px 48px;
+    padding: 24px var(--gutter) 48px;
+    justify-content: flex-start;
   }
 
   .hero {
@@ -402,12 +401,14 @@
 }
 
 @media (max-width: 480px) {
-  .nav {
-    padding: 16px 20px;
+  /* no celular só o ícone; o logo lg com texto não cabe ao lado dos botões */
+  .navLogo > span {
+    --logo-icon: 36px;
+    --logo-text-display: none;
   }
 
-  .logoImg {
-    height: 32px;
+  .nav {
+    padding: 16px var(--gutter);
   }
 
   .navBtn {
@@ -417,7 +418,7 @@
 
   .body {
     gap: 20px;
-    padding: 20px 20px 40px;
+    padding: 20px var(--gutter) 40px;
   }
 
   .heroTitle {

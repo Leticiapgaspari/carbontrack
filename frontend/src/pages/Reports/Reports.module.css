@@ -229,6 +229,11 @@
     gap: 14px;
   }
 
+  /* em coluna, sem isto o resumo (nowrap) estica o card além da tela */
+  .cardLeft {
+    width: 100%;
+  }
+
   .cardMiddle {
     gap: 20px;
     flex-wrap: wrap;

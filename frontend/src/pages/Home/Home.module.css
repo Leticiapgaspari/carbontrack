@@ -1,16 +1,31 @@
 /* ══════════════════════════════════════════════
    GLOBAL
 ══════════════════════════════════════════════ */
+/* --container e --gutter vêm de src/styles/variables.css */
 .page {
+  --nav-h: 70px;
+
   background: #020817;
   color: #F8FAFC;
-  overflow-x: hidden;
+  /* clip (e não hidden) para não quebrar o position: sticky do header */
+  overflow-x: clip;
 }
 
-/* shared inner wrapper — constrains to 1280px */
-.inner {
-  max-width: 1280px;
+@media (max-width: 600px) {
+  .page { --nav-h: 56px; }
+}
+
+/* container único: header, hero, seções e rodapé alinham pelas mesmas bordas */
+.container {
+  width: 100%;
+  max-width: var(--container);
   margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* links do menu não escondem o título atrás do header fixo */
+.page section[id] {
+  scroll-margin-top: var(--nav-h);
 }
 
 /* ══════════════════════════════════════════════
@@ -110,21 +125,23 @@
 /* ══════════════════════════════════════════════
    NAVBAR
 ══════════════════════════════════════════════ */
+/* fundo e borda ocupam a largura toda; o conteúdo fica no .container */
 .nav {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
   z-index: 100;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 48px;
-  height: 70px;
+  height: var(--nav-h);
   background: rgba(2, 8, 23, 0.82);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(37, 99, 235, 0.14);
+}
+
+.nav_inner {
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .nav_left {
@@ -138,18 +155,7 @@
   align-items: center;
   gap: 10px;
   text-decoration: none;
-}
-
-.nav_brand img {
-  height:40px;
-  width: 140px;
-}
-
-.nav_brand span {
-  color: #F8FAFC;
-  font-weight: 600;
-  font-size: 15px;
-  letter-spacing: -0.02em;
+  flex-shrink: 0;
 }
 
 .nav_menu {
@@ -196,12 +202,12 @@
    HERO
 ══════════════════════════════════════════════ */
 .hero {
-  min-height: 100vh;
+  min-height: min(calc(100svh - var(--nav-h)), 760px);
   position: relative;
   display: flex;
   align-items: center;
   overflow: hidden;
-  padding: 120px 48px 80px;
+  padding: 64px 0 80px;
 }
 
 /* dot-grid background */
@@ -242,9 +248,6 @@
   grid-template-columns: 1fr 1fr;
   gap: 64px;
   align-items: center;
-  max-width: 1280px;
-  width: 100%;
-  margin: 0 auto;
 }
 
 .hero_left {
@@ -643,7 +646,7 @@
    FEATURES SECTION
 ══════════════════════════════════════════════ */
 .features_section {
-  padding: 100px 48px;
+  padding: 100px 0;
 }
 
 .cards_grid {
@@ -720,7 +723,7 @@
    HOW IT WORKS
 ══════════════════════════════════════════════ */
 .how_section {
-  padding: 100px 48px;
+  padding: 100px 0;
   background: rgba(15, 23, 42, 0.35);
   position: relative;
   overflow: hidden;
@@ -810,7 +813,7 @@
    ABOUT
 ══════════════════════════════════════════════ */
 .about_section {
-  padding: 100px 48px;
+  padding: 100px 0;
 }
 
 .about_grid {
@@ -901,7 +904,7 @@
    AUDIENCE
 ══════════════════════════════════════════════ */
 .audience_section {
-  padding: 100px 48px;
+  padding: 100px 0;
   background: rgba(15, 23, 42, 0.3);
 }
 
@@ -1075,7 +1078,7 @@
 }
 
 .footer_cta {
-  padding: 88px 48px;
+  padding: 88px var(--gutter);
   text-align: center;
   position: relative;
   z-index: 1;
@@ -1104,10 +1107,10 @@
 }
 
 .footer_main {
-  padding: 60px 48px 36px;
+  padding: 60px var(--gutter) 36px;
   position: relative;
   z-index: 1;
-  max-width: 1280px;
+  max-width: var(--container);
   margin: 0 auto;
 }
 
@@ -1128,17 +1131,6 @@
   display: flex;
   align-items: center;
   gap: 10px;
-}
-
-.footer_logo img {
-  width: 34px;
-  height: 34px;
-}
-
-.footer_logo span {
-  font-size: 14px;
-  font-weight: 600;
-  color: #F8FAFC;
 }
 
 .footer_brand_desc {
@@ -1214,12 +1206,13 @@
    RESPONSIVE — TABLET ≤ 1024px
 ══════════════════════════════════════════════ */
 @media (max-width: 1024px) {
-  .nav {
-    padding: 0 32px;
+  /* menu de links não cabe ao lado dos botões abaixo de 1024px */
+  .nav_menu {
+    display: none;
   }
 
   .hero {
-    padding: 110px 32px 72px;
+    padding: 56px 0 72px;
   }
 
   .hero_content {
@@ -1236,7 +1229,7 @@
   .about_section,
   .audience_section,
   .metrics_section {
-    padding: 80px 32px;
+    padding: 80px 0;
   }
 
   .cards_grid {
@@ -1267,11 +1260,11 @@
   }
 
   .footer_cta {
-    padding: 64px 32px;
+    padding: 64px var(--gutter);
   }
 
   .footer_main {
-    padding: 48px 32px 32px;
+    padding: 48px var(--gutter) 32px;
   }
 }
 
@@ -1279,22 +1272,14 @@
    RESPONSIVE — MOBILE ≤ 600px
 ══════════════════════════════════════════════ */
 @media (max-width: 600px) {
-  .nav {
-    padding: 0 16px;
-    height: 56px;
+  /* no celular o header mostra só o ícone; o texto não cabe ao lado dos botões */
+  .nav_brand .brand_logo {
+    --logo-icon: 28px;
+    --logo-text-display: none;
   }
 
   .nav_menu {
     display: none;
-  }
-
-  .nav_brand img {
-    height: 28px;
-    width: auto;
-  }
-
-  .nav_brand span {
-    font-size: 13px;
   }
 
   .btn_primary,
@@ -1309,7 +1294,7 @@
   }
 
   .hero {
-    padding: 90px 20px 60px;
+    padding: 40px 0 56px;
     min-height: auto;
   }
 
@@ -1338,7 +1323,7 @@
   .about_section,
   .audience_section,
   .metrics_section {
-    padding: 60px 20px;
+    padding: 60px 0;
   }
 
   .section_header {
@@ -1365,7 +1350,7 @@
   }
 
   .footer_cta {
-    padding: 56px 20px;
+    padding: 56px var(--gutter);
   }
 
   .footer_cta_buttons {
@@ -1374,7 +1359,7 @@
   }
 
   .footer_main {
-    padding: 40px 20px 28px;
+    padding: 40px var(--gutter) 28px;
   }
 
   .footer_grid {

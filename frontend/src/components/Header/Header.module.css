@@ -1,16 +1,25 @@
+/* fundo e borda ocupam a largura toda; o conteúdo fica no .inner */
 .header {
   height: var(--header-height);
   background: var(--bg-white);
   border-bottom: 1px solid var(--border);
-  padding: 0 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
   position: sticky;
   top: 0;
   z-index: 50;
   box-shadow: 0 1px 0 var(--border);
+}
+
+/* mesmo container do conteúdo (DashboardLayout .container) */
+.inner {
+  height: 100%;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .left {
@@ -225,16 +234,19 @@
 }
 
 @media (max-width: 768px) {
-  .header {
-    padding: 0 16px;
-  }
-
   .menuBtn {
     display: flex;
   }
 
+  /* no celular o nome da organização quebra em até duas linhas em vez de cortar */
   .greeting {
     font-size: 16px;
+    line-height: 1.25;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
   }
 
   .subtitle,
