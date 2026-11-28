@@ -1,0 +1,60 @@
+erDiagram
+
+    ORGANIZACOES ||--o{ AREAS_MONITORADAS : possui
+    AREAS_MONITORADAS ||--o{ ANALISES_AMBIENTAIS : recebe
+    ANALISES_AMBIENTAIS ||--o{ ALERTAS_AMBIENTAIS : gera
+    ALERTAS_AMBIENTAIS }o--|| AREAS_MONITORADAS : pertence
+    AREAS_MONITORADAS ||--o{ RELATORIOS_AMBIENTAIS : possui
+
+    ORGANIZACOES {
+        int id_organizacao PK
+        string nome
+        string tipo
+        string cnpj
+        string email
+        string senha
+        string status_conta
+    }
+
+    AREAS_MONITORADAS {
+        int id_area PK
+        int id_organizacao FK
+        string nome
+        string estado
+        string bioma
+        decimal tamanho_hectares
+        string objetivo_monitoramento
+        string status
+        string imagem
+    }
+
+    ANALISES_AMBIENTAIS {
+        int id_analise PK
+        int id_area FK
+        date data_analise
+        decimal cobertura_vegetal
+        string risco_desmatamento
+        string risco_queimada
+        decimal carbono_preservado
+        int indice_verde
+        string fonte_simulada
+    }
+
+    ALERTAS_AMBIENTAIS {
+        int id_alerta PK
+        int id_analise FK
+        int id_area FK
+        string tipo
+        string severidade
+        string descricao
+        date data_alerta
+        string status
+    }
+
+    RELATORIOS_AMBIENTAIS {
+        int id_relatorio PK
+        int id_area FK
+        date data_geracao
+        string resumo
+        string recomendacao
+    }

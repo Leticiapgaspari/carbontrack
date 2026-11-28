@@ -1,0 +1,35 @@
+# Dependências e build (frontend)
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# Build e artefatos Java (backend)
+out/
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Vercel
+.vercel
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json

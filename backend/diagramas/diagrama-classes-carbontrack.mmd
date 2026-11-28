@@ -1,0 +1,89 @@
+classDiagram
+    direction TB
+
+    class Exibivel {
+        <<abstract>>
+        + exibir() void
+    }
+
+    class Organizacao {
+        - int id
+        - String nome
+        - String tipo
+        - String cnpj
+        - String email
+        - String senha
+        - String statusConta
+        - List~AreaMonitorada~ areas
+        + autenticar(email: String, senha: String) boolean
+        + adicionarArea(area: AreaMonitorada) void
+        + removerArea(area: AreaMonitorada) void
+        + listarAreas() void
+        + exibir() void
+    }
+
+    class AreaMonitorada {
+        - int id
+        - int idOrganizacao
+        - String nome
+        - String estado
+        - String bioma
+        - double tamanhoHectares
+        - String objetivoMonitoramento
+        - String status
+        - String imagem
+        + atualizarStatus(status: String) void
+        + exibirResumo() void
+        + exibir() void
+    }
+
+    class AnaliseAmbiental {
+        - int id
+        - int idArea
+        - String dataAnalise
+        - double coberturaVegetal
+        - String riscoDesmatamento
+        - String riscoQueimada
+        - double carbonoPreservado
+        - int indiceVerde
+        - String fonteSimulada
+        + calcularIndiceVerde() int
+        + classificarRisco() String
+        + exibir() void
+    }
+
+    class AlertaAmbiental {
+        - int id
+        - int idAnalise
+        - int idArea
+        - String tipo
+        - String severidade
+        - String descricao
+        - String dataAlerta
+        - String status
+        + ativarAlerta() void
+        + resolverAlerta() void
+        + exibir() void
+    }
+
+    class RelatorioAmbiental {
+        - int id
+        - int idArea
+        - String dataGeracao
+        - String resumo
+        - String recomendacao
+        + gerarResumo() String
+        + exibir() void
+    }
+
+    Exibivel <|-- Organizacao
+    Exibivel <|-- AreaMonitorada
+    Exibivel <|-- AnaliseAmbiental
+    Exibivel <|-- AlertaAmbiental
+    Exibivel <|-- RelatorioAmbiental
+
+    Organizacao "1" *-- "0..*" AreaMonitorada : possui
+    AreaMonitorada "1" o-- "0..*" AnaliseAmbiental : recebe
+    AreaMonitorada "1" o-- "0..*" RelatorioAmbiental : possui
+    AnaliseAmbiental "1" o-- "0..*" AlertaAmbiental : gera
+    AlertaAmbiental "0..*" --> "1" AreaMonitorada : pertence
