@@ -1,25 +1,18 @@
-import { useState, useEffect } from 'react';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faPlay, faLeaf, faTableColumns, faLocationDot, faBell, faSatellite,
   faFilePen, faUserGroup, faBuilding, faTree, faTractor, faChartLine,
   faMicrochip, faShield, faRocket, faArrowRight, faCircleCheck,
-  faEye, faClipboardList, faXmark,
+  faEye, faClipboardList,
 } from "@fortawesome/free-solid-svg-icons";
 import { Link } from 'react-router-dom';
 import logo from '../../assets/logo.png';
-import demoVideo from '../../assets/demo-carbontrack.mp4';
 import styles from './Home.module.css';
 
+// Link do vídeo de demonstração (YouTube). Enquanto estiver vazio, o botão não aparece.
+const DEMO_VIDEO_URL = '';
+
 export default function Home() {
-  const [videoOpen, setVideoOpen] = useState(false);
-
-  useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') setVideoOpen(false); };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, []);
-
   return (
     <div className={styles.page}>
 
@@ -70,10 +63,17 @@ export default function Home() {
                 Começar Agora
                 <FontAwesomeIcon icon={faArrowRight} />
               </Link>
-              <button className={styles.btn_ghost} onClick={() => setVideoOpen(true)}>
-                <FontAwesomeIcon icon={faPlay} />
-                Ver Demonstração
-              </button>
+              {DEMO_VIDEO_URL && (
+                <a
+                  href={DEMO_VIDEO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.btn_ghost}
+                >
+                  <FontAwesomeIcon icon={faPlay} />
+                  Ver Demonstração
+                </a>
+              )}
             </div>
           </div>
 
@@ -330,33 +330,6 @@ export default function Home() {
           </div>
         </div>
       </footer>
-
-      {/* ── VIDEO MODAL ── */}
-      {videoOpen && (
-        <div className={styles.modal_overlay} onClick={() => setVideoOpen(false)}>
-          <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-            <button className={styles.modal_close} onClick={() => setVideoOpen(false)} aria-label="Fechar">
-              <FontAwesomeIcon icon={faXmark} />
-            </button>
-            <div className={styles.modal_header}>
-              <span className={styles.section_tag}>
-                <FontAwesomeIcon icon={faSatellite} />
-                CarbonTrack Space
-              </span>
-              <h3 className={styles.modal_title}>Conheça o CarbonTrack Space</h3>
-              <p className={styles.modal_subtitle}>Veja como a tecnologia pode antecipar riscos ambientais e ajudar organizações a proteger áreas naturais com mais precisão.</p>
-            </div>
-            <div className={styles.modal_video}>
-              <video
-                src={demoVideo}
-                controls
-                autoPlay
-                className={styles.video_player}
-              />
-            </div>
-          </div>
-        </div>
-      )}
 
     </div>
   );

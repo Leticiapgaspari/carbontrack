@@ -1,8 +1,8 @@
 import amazoniaA17 from '../assets/amazonia-a17.jpg'
 import reservaRioNorte from '../assets/reserva-rio-norte.jpg'
 import zonaFiscalizacaoLeste from '../assets/zona-fiscalizacao.jpg'
-import corredorVerdeSul from '../assets/corredor-verde-sul.jpg'
-import mataAtlanticaProtegida from '../assets/mata-atlantica-protegida.jpg'
+import corredorVerdeSul from '../assets/corredor-verde-sul.webp'
+import mataAtlanticaProtegida from '../assets/mata-atlantica-protegida.webp'
 import fazendaValeVerde from '../assets/fazenda-vale-verde.jpg'
 
 export const organizacoes = [
