@@ -1,6 +1,6 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faPlay, faLeaf, faTableColumns, faLocationDot, faBell, faSatellite,
+  faLeaf, faTableColumns, faLocationDot, faBell, faSatellite,
   faFilePen, faUserGroup, faBuilding, faTree, faTractor, faChartLine,
   faMicrochip, faShield, faRocket, faArrowRight, faArrowDown, faCircleCheck,
   faEye, faClipboardList,
@@ -8,14 +8,6 @@ import {
 import { Link } from 'react-router-dom';
 import CarbonTrackLogo from '../../components/Logo/CarbonTrackLogo';
 import styles from './Home.module.css';
-
-// Link do vídeo de demonstração (YouTube). Enquanto estiver vazio, o botão
-// secundário do hero rola até "Como Funciona"; preenchido, vira "Ver demonstração".
-const DEMO_VIDEO_URL = '';
-
-const heroSecondary = DEMO_VIDEO_URL
-  ? { href: DEMO_VIDEO_URL, label: 'Ver demonstração', icon: faPlay, target: '_blank', rel: 'noopener noreferrer' }
-  : { href: '#como_funciona', label: 'Ver como funciona', icon: faArrowDown };
 
 export default function Home() {
   return (
@@ -70,14 +62,9 @@ export default function Home() {
                 Começar Agora
                 <FontAwesomeIcon icon={faArrowRight} />
               </Link>
-              <a
-                href={heroSecondary.href}
-                target={heroSecondary.target}
-                rel={heroSecondary.rel}
-                className={styles.btn_ghost}
-              >
-                <FontAwesomeIcon icon={heroSecondary.icon} />
-                {heroSecondary.label}
+              <a href="#como_funciona" className={styles.btn_ghost}>
+                <FontAwesomeIcon icon={faArrowDown} />
+                Ver como funciona
               </a>
             </div>
           </div>
