@@ -80,11 +80,11 @@ npm run dev
 
 ## Equipe
 
-CRISTIAN REZENDE DE ALMEIDA
-FELIPE VIEIRA ESPINDOLA
-LETÍCIA SANTANA PEIXOTO GASPARI
-LUCAS LEITE TEGNER
-MARINA ARAUJO T MUNIZ TRINDADE
+- Cristian Rezende de Almeida
+- Felipe Vieira Espindola
+- Letícia Santana Peixoto Gaspari
+- Lucas Leite Tegner
+- Marina Araujo T. Muniz Trindade
 
 
 Projeto desenvolvido para a Global Solution FIAP.
